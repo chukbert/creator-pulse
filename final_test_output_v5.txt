@@ -1,0 +1,747 @@
+time="2026-03-07T23:49:56+07:00" level=warning msg="Found orphan containers ([creator-pulse-app-run-116a6d29681d creator-pulse-app-run-d8de7a267bdd]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container creator-pulse-db-1 Running 
+ Container creator-pulse-db-1 Waiting 
+ Container creator-pulse-db-1 Healthy 
+ Container creator-pulse-app-run-997b532131ff Creating 
+ Container creator-pulse-app-run-997b532131ff Created 
+Compiling 1 file (.ex)
+    warning: unused alias CreatorJSON
+    │
+  2 │   alias CreatorPulseWeb.CreatorJSON
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/product_json.ex:2:3
+
+    warning: unused alias Product
+    │
+  4 │   alias CreatorPulse.{Repo, Transaction, Product}
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/transaction_controller.ex:4:3
+
+    warning: unused import Ecto.Query
+    │
+  5 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/transaction_controller.ex:5:3
+
+    warning: unused import Ecto.Query
+    │
+  5 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/creator_controller.ex:5:3
+
+    warning: unused import Ecto.Query
+    │
+  8 │     import Ecto.Query
+    │     ~
+    │
+    └─ lib/mix/tasks/seed.ex:8:5
+
+    warning: unused import Ecto.Query
+    │
+  5 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/product_controller.ex:5:3
+
+    warning: unused import Ecto.Query
+    │
+  4 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/page_controller.ex:4:3
+
+Cover compiling modules ...
+    warning: unused import CreatorPulse.DataCase
+    │
+  7 │ import CreatorPulse.DataCase
+    │ ~
+    │
+    └─ test/test_helper.exs:7:1
+
+    warning: variable "creator" is unused (if the variable is not meant to be used, prefix it with an underscore)
+    │
+ 55 │       creator = Repo.insert!(%Creator{name: "Test", email: "test@test.com"})
+    │       ~~~~~~~
+    │
+    └─ test/chaos_test.exs:55:7: CreatorPulse.ChaosTest."test Chaos Tests - Database handles rapid transaction inserts"/1
+
+    warning: unused alias Repo
+    │
+  5 │   alias CreatorPulse.Repo
+    │   ~
+    │
+    └─ test/creator_pulse_web/controllers/ai_controller_test.exs:5:3
+
+....    warning: module attribute @invalid_attrs was set but never used
+    │
+ 12 │     @invalid_attrs %{title: "", product_type: "invalid", price_idr: -100}
+    │     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    │
+    └─ test/product_test.exs:12: CreatorPulse.ProductTest (module)
+
+...16:49:58.914 [debug] QUERY OK source="creators" db=7.1ms queue=2.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "c3b8c1ba-f24e-4c1f-a9b0-52ffc8eebdda"]
+16:49:58.914 [debug] QUERY OK source="creators" db=6.9ms queue=2.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "4a2f161e-0428-4384-9c0a-e37f1d2ca891"]
+16:49:58.914 [debug] QUERY OK source="creators" db=7.1ms queue=3.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["merch@test.com", "Merchant", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "2a07f63b-d986-4de0-bafc-f50890f3082a"]
+16:49:58.914 [debug] QUERY OK source="creators" db=7.2ms queue=3.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["shop@test.com", "Shop", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "480f7e0b-ff24-4034-ba60-e55900ebd291"]
+16:49:58.926 [debug] QUERY OK source="products" db=1.4ms queue=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["480f7e0b-ff24-4034-ba60-e55900ebd291", true, 50000, "software", "Gadget", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "10290419-23e2-4228-8308-21d61a863f2c"]
+16:49:58.926 [debug] QUERY OK source="products" db=1.8ms queue=0.8ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["4a2f161e-0428-4384-9c0a-e37f1d2ca891", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "a6bf46ec-b697-4281-a68a-bd59f7d2e1c4"]
+16:49:58.926 [debug] QUERY OK source="products" db=1.8ms queue=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["2a07f63b-d986-4de0-bafc-f50890f3082a", true, 20000, "ebook", "Item", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "8eb451c8-913f-4407-93a0-c41525e175f5"]
+16:49:58.928 [debug] QUERY OK source="transactions" db=0.9ms queue=0.5ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [20000, "buyer@test.com", "8eb451c8-913f-4407-93a0-c41525e175f5", ~U[2026-03-07 16:49:58Z], "success", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "1d3865c2-90e9-4d58-87e5-da37efb7c5de"]
+16:49:58.931 [debug] QUERY ERROR source="creators" db=12.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "161f04ac-b918-4d02-beb5-b542b6f7addd"]
+.16:49:58.932 [debug] QUERY OK source="creators" db=33.6ms queue=2.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "60bba02b-12e0-40b4-92da-bdb140285ecc"]
+..16:49:58.934 [debug] QUERY OK source="products" db=1.4ms queue=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["60bba02b-12e0-40b4-92da-bdb140285ecc", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "246f13db-8990-4139-adc7-117ca4b06678"]
+16:49:58.935 [debug] QUERY OK source="transactions" db=0.7ms queue=0.6ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "246f13db-8990-4139-adc7-117ca4b06678", ~U[2026-03-07 16:49:58Z], "success", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "0ea042d4-cff2-4059-9a15-7dbc2948a9f0"]
+16:49:58.937 [debug] QUERY OK source="page_views" db=0.6ms queue=0.5ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["246f13db-8990-4139-adc7-117ca4b06678", ~U[2026-03-07 16:49:58Z], "v1", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "cdc7f40b-990c-49dd-95a6-20de58241039"]
+16:49:58.946 request_id=GJqdKB2GjOFxNeEAAABT [info] GET /api/transactions/by-product/8eb451c8-913f-4407-93a0-c41525e175f5
+16:49:58.946 request_id=GJqdKB18p71Rk7kAAAAK [info] GET /api/analytics/type-distribution/60bba02b-12e0-40b4-92da-bdb140285ecc
+16:49:58.946 request_id=GJqdKB11_G66xjwAAAAJ [info] GET /api/products/00000000-0000-0000-0000-000000000000
+16:49:58.946 request_id=GJqdKB2GbbyBkLkAAABK [info] POST /api/checkout
+16:49:58.962 request_id=GJqdKB2GjOFxNeEAAABT [debug] Processing with CreatorPulseWeb.TransactionController.by_product/2
+  Parameters: %{"product_id" => "8eb451c8-913f-4407-93a0-c41525e175f5"}
+  Pipelines: [:api]
+16:49:58.962 request_id=GJqdKB18p71Rk7kAAAAK [debug] Processing with CreatorPulseWeb.AnalyticsController.type_distribution/2
+  Parameters: %{"creator_id" => "60bba02b-12e0-40b4-92da-bdb140285ecc"}
+  Pipelines: [:api]
+16:49:58.962 request_id=GJqdKB11_G66xjwAAAAJ [debug] Processing with CreatorPulseWeb.ProductController.show/2
+  Parameters: %{"id" => "00000000-0000-0000-0000-000000000000"}
+  Pipelines: [:api]
+16:49:58.962 request_id=GJqdKB2GbbyBkLkAAABK [debug] Processing with CreatorPulseWeb.CheckoutController.create/2
+  Parameters: %{"buyer_email" => "buyer@test.com", "product_id" => "a3eb7db0-1e26-458e-8120-c29e923fdc86"}
+  Pipelines: [:api]
+16:49:58.972 request_id=GJqdKB18p71Rk7kAAAAK [debug] QUERY OK source="products" db=0.4ms queue=0.4ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["60bba02b-12e0-40b4-92da-bdb140285ecc"]
+16:49:58.972 request_id=GJqdKB2GbbyBkLkAAABK [debug] QUERY OK source="products" db=0.3ms queue=0.5ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."id" = $1) ["a3eb7db0-1e26-458e-8120-c29e923fdc86"]
+16:49:58.972 request_id=GJqdKB11_G66xjwAAAAJ [debug] QUERY OK source="products" db=0.3ms queue=0.5ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."id" = $1) ["00000000-0000-0000-0000-000000000000"]
+16:49:58.975 request_id=GJqdKB2GjOFxNeEAAABT [debug] QUERY OK source="transactions" db=1.7ms queue=1.2ms
+SELECT t0."id", t0."buyer_email", t0."amount_paid_idr", t0."status", t0."purchased_at", t0."product_id", t0."inserted_at", t0."updated_at" FROM "transactions" AS t0 WHERE (t0."product_id" = $1) AND (t0."status" = 'success') ["8eb451c8-913f-4407-93a0-c41525e175f5"]
+16:49:58.975 request_id=GJqdKB2GbbyBkLkAAABK [info] Sent 404 in 29ms
+16:49:58.976 request_id=GJqdKB18p71Rk7kAAAAK [debug] QUERY OK source="transactions" db=1.5ms queue=1.7ms
+SELECT p1."product_type", count(t0."id"), sum(t0."amount_paid_idr") FROM "transactions" AS t0 INNER JOIN "products" AS p1 ON t0."product_id" = p1."id" WHERE (t0."product_id" = ANY($1)) AND (t0."status" = 'success') GROUP BY p1."product_type" ORDER BY sum(t0."amount_paid_idr") DESC [["246f13db-8990-4139-adc7-117ca4b06678"]]
+16:49:58.976 request_id=GJqdKB18p71Rk7kAAAAK [info] Sent 200 in 30ms
+16:49:58.979 request_id=GJqdKB2GjOFxNeEAAABT [debug] QUERY OK source="products" db=0.6ms queue=0.3ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at", p0."id" FROM "products" AS p0 WHERE (p0."id" = $1) ["8eb451c8-913f-4407-93a0-c41525e175f5"]
+16:49:58.980 request_id=GJqdKB11_G66xjwAAAAJ [info] Sent 404 in 34ms
+.16:49:58.981 [debug] QUERY OK source="creators" db=83.0ms queue=2.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "d392581f-e099-4c23-b125-4924df97a35b"]
+.16:49:58.982 [debug] QUERY OK source="creators" db=83.5ms queue=3.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "42acb567-1d5e-4b2b-988f-9aa34f63f5ab"]
+16:49:58.983 request_id=GJqdKB2GjOFxNeEAAABT [info] Sent 200 in 37ms
+16:49:58.984 [debug] QUERY OK source="products" db=0.9ms queue=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["42acb567-1d5e-4b2b-988f-9aa34f63f5ab", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "2119ebae-d15b-41e4-87e9-659cbe5301c5"]
+...16:49:58.986 [debug] QUERY OK source="creators" db=88.5ms queue=2.8ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "6b4d4224-8f79-4cbe-bdde-dd2ebed916e7"]
+16:49:58.987 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["merch@test.com", "Merchant", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "757f632f-0f28-4006-bddc-aaaef4e8b438"]
+16:49:58.987 [debug] QUERY OK source="creators" db=0.5ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["shop@test.com", "Shop", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "b4dbb41b-de4b-497e-a08b-7d6eaccc8346"]
+16:49:58.988 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["757f632f-0f28-4006-bddc-aaaef4e8b438", true, 20000, "ebook", "Item", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "2ba5a37e-6308-4d64-bbe7-b717a372541e"]
+.16:49:58.989 [debug] QUERY OK source="products" db=1.3ms queue=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["6b4d4224-8f79-4cbe-bdde-dd2ebed916e7", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "7741e082-fe94-4d1c-bd71-a0b1f7ac5e14"]
+16:49:58.989 [debug] QUERY OK source="transactions" db=0.8ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [20000, "buyer@test.com", "2ba5a37e-6308-4d64-bbe7-b717a372541e", ~U[2026-03-07 16:49:58Z], "success", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "b03d07e7-7fbe-43da-b096-037cf6ae01ab"]
+16:49:58.989 request_id=GJqdKCBEcKJVa3EAAAES [info] GET /api/creators/00000000-0000-0000-0000-000000000000
+16:49:58.989 request_id=GJqdKCBFgUw8J2oAAACK [info] GET /api/transactions
+16:49:58.989 request_id=GJqdKCBFgUw8J2oAAACK [debug] Processing with CreatorPulseWeb.TransactionController.index/2
+  Parameters: %{}
+  Pipelines: [:api]
+16:49:58.989 request_id=GJqdKCBEcKJVa3EAAAES [debug] Processing with CreatorPulseWeb.CreatorController.show/2
+  Parameters: %{"id" => "00000000-0000-0000-0000-000000000000"}
+  Pipelines: [:api]
+16:49:58.989 [debug] QUERY OK source="products" db=0.9ms queue=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["b4dbb41b-de4b-497e-a08b-7d6eaccc8346", true, 50000, "software", "Gadget", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "3147d0aa-b5c3-4951-9993-5d2caef3961f"]
+16:49:58.989 request_id=GJqdKCBI6xDLk84AAAFI [info] POST /api/checkout
+16:49:58.989 request_id=GJqdKCBI6xDLk84AAAFI [debug] Processing with CreatorPulseWeb.CheckoutController.create/2
+  Parameters: %{"buyer_email" => "buyer@test.com", "product_id" => "3147d0aa-b5c3-4951-9993-5d2caef3961f"}
+  Pipelines: [:api]
+16:49:58.989 [debug] QUERY OK source="creators" db=7.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "d67a79ea-8088-4bea-a125-4dadda6570bf"]
+.16:49:58.990 request_id=GJqdKCBEcKJVa3EAAAES [debug] QUERY OK source="creators" db=0.2ms queue=0.5ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 WHERE (c0."id" = $1) ["00000000-0000-0000-0000-000000000000"]
+16:49:58.990 [debug] QUERY OK source="creators" db=92.0ms queue=2.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "cf6e399f-aeaa-4e02-9427-37dd39689aab"]
+16:49:58.990 request_id=GJqdKCBFgUw8J2oAAACK [debug] QUERY OK source="transactions" db=0.4ms queue=0.4ms
+SELECT t0."id", t0."buyer_email", t0."amount_paid_idr", t0."status", t0."purchased_at", t0."product_id", t0."inserted_at", t0."updated_at" FROM "transactions" AS t0 WHERE (t0."status" = 'success') []
+16:49:58.990 request_id=GJqdKCBEcKJVa3EAAAES [info] Sent 404 in 1ms
+.16:49:58.990 request_id=GJqdKCBI6xDLk84AAAFI [debug] QUERY OK source="products" db=0.7ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."id" = $1) ["3147d0aa-b5c3-4951-9993-5d2caef3961f"]
+16:49:58.990 request_id=GJqdKCBFgUw8J2oAAACK [debug] QUERY OK source="products" db=0.3ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at", p0."id" FROM "products" AS p0 WHERE (p0."id" = $1) ["2ba5a37e-6308-4d64-bbe7-b717a372541e"]
+16:49:58.991 request_id=GJqdKCBFgUw8J2oAAACK [info] Sent 200 in 1ms
+16:49:58.991 [debug] QUERY OK source="creators" db=3.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "cf8bc5de-63f9-48e4-b942-c08ca3b26edf"]
+.16:49:58.992 [debug] QUERY OK source="products" db=0.8ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["cf8bc5de-63f9-48e4-b942-c08ca3b26edf", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "b25e2d75-6c2a-4a77-b886-5e3d02e3242e"]
+16:49:58.992 [debug] QUERY OK source="products" db=1.2ms queue=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["cf6e399f-aeaa-4e02-9427-37dd39689aab", true, 999999999999, "software", "Expensive Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "5245e9b7-a6cc-46ee-89f4-9b3cffcd1654"]
+16:49:58.992 request_id=GJqdKCBI6xDLk84AAAFI [debug] QUERY OK source="transactions" db=0.9ms queue=0.5ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [50000, "buyer@test.com", "3147d0aa-b5c3-4951-9993-5d2caef3961f", ~U[2026-03-07 16:49:58Z], "success", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "7eced71e-0eae-4cf6-975a-e12b6f2fa97e"]
+.16:49:58.992 request_id=GJqdKCBI6xDLk84AAAFI [info] Sent 201 in 2ms
+.16:49:58.993 [debug] QUERY OK source="creators" db=91.7ms queue=0.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "f550c2b7-08a4-4bf7-adff-1a44602b6a2b"]
+16:49:58.993 [debug] QUERY OK source="transactions" db=0.9ms queue=0.6ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "b25e2d75-6c2a-4a77-b886-5e3d02e3242e", ~U[2026-03-07 16:49:58Z], "success", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "c40a5aa3-a2ea-44e0-a208-f1e22547907b"]
+16:49:58.994 [debug] QUERY OK source="products" db=0.9ms queue=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["f550c2b7-08a4-4bf7-adff-1a44602b6a2b", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "74b9b0d1-58a2-4c51-a9e7-ac0a0695ea26"]
+16:49:58.994 [debug] QUERY OK source="page_views" db=0.4ms queue=0.5ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["b25e2d75-6c2a-4a77-b886-5e3d02e3242e", ~U[2026-03-07 16:49:58Z], "v1", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "71a4e902-4442-45f8-b782-a6e4433a1ec9"]
+16:49:58.995 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["other@test.com", "Other", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "c24dee02-498c-49a0-b2d0-20b6708a36fb"]
+16:49:58.995 request_id=GJqdKCCi22nRLpsAAAFS [info] GET /api/analytics/product-sales/c24dee02-498c-49a0-b2d0-20b6708a36fb
+16:49:58.995 request_id=GJqdKCCi22nRLpsAAAFS [debug] Processing with CreatorPulseWeb.AnalyticsController.product_sales/2
+  Parameters: %{"creator_id" => "c24dee02-498c-49a0-b2d0-20b6708a36fb"}
+  Pipelines: [:api]
+16:49:58.996 [debug] QUERY OK source="page_views" db=0.7ms queue=0.4ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["74b9b0d1-58a2-4c51-a9e7-ac0a0695ea26", ~U[2026-03-07 16:49:58Z], "v1", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "9b10e37b-aa0b-4d30-b03e-852fa0aa71f8"]
+16:49:58.996 request_id=GJqdKCCi22nRLpsAAAFS [debug] QUERY OK source="products" db=0.6ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["c24dee02-498c-49a0-b2d0-20b6708a36fb"]
+16:49:58.996 request_id=GJqdKCCi22nRLpsAAAFS [info] Sent 200 in 827µs
+.16:49:58.997 [debug] QUERY OK source="creators" db=5.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "5198ee01-76f4-4b49-98db-c52905d76fbc"]
+16:49:58.997 [debug] QUERY OK source="page_views" db=0.4ms queue=0.5ms
+SELECT count(p0."id") FROM "page_views" AS p0 WHERE (p0."product_id" = $1) ["74b9b0d1-58a2-4c51-a9e7-ac0a0695ea26"]
+.16:49:58.997 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["5198ee01-76f4-4b49-98db-c52905d76fbc", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "671357ed-cb48-4d42-a8f5-16e8bd07fd1b"]
+16:49:58.997 request_id=GJqdKCDGq3ancGAAAASB [info] GET /api/creators/5198ee01-76f4-4b49-98db-c52905d76fbc
+16:49:58.997 request_id=GJqdKCDGq3ancGAAAASB [debug] Processing with CreatorPulseWeb.CreatorController.show/2
+  Parameters: %{"id" => "5198ee01-76f4-4b49-98db-c52905d76fbc"}
+  Pipelines: [:api]
+16:49:58.998 [debug] QUERY OK source="creators" db=7.6ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "16b5181d-d8c3-470c-9f94-4b477dbe532f"]
+.16:49:58.998 request_id=GJqdKCDGq3ancGAAAASB [debug] QUERY OK source="creators" db=0.6ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 WHERE (c0."id" = $1) ["5198ee01-76f4-4b49-98db-c52905d76fbc"]
+16:49:58.998 [debug] QUERY OK source="creators" db=5.5ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "f0873d2c-021e-4be7-be3f-d148f876b8da"]
+..16:49:58.999 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "0da98f83-f98e-4c1d-949b-6d115357a424"]
+16:49:58.999 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Тест", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "0857fdc4-9acd-4f34-bcc1-32e3ffb3cca6"]
+16:49:58.999 request_id=GJqdKCDGq3ancGAAAASB [debug] QUERY OK source="products" db=0.4ms queue=0.3ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) AND (p0."is_active" = TRUE) ["5198ee01-76f4-4b49-98db-c52905d76fbc"]
+16:49:59.000 request_id=GJqdKCDGq3ancGAAAASB [info] Sent 200 in 2ms
+.16:49:59.000 [debug] QUERY OK source="creators" db=3.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "ea2c648e-6908-4176-ade8-322ac2cc1a3d"]
+16:49:59.000 [debug] QUERY OK source="products" db=0.7ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["0857fdc4-9acd-4f34-bcc1-32e3ffb3cca6", true, 100000, "ebook", "Продукт", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "22523fce-1146-4f8d-bb48-9541dfd6fba9"]
+.16:49:59.001 [debug] QUERY OK source="creators" db=1.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "5dc22636-2206-4a36-a998-54267a6af523"]
+.16:49:59.001 [debug] QUERY OK source="products" db=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["ea2c648e-6908-4176-ade8-322ac2cc1a3d", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "50c8ed6e-3980-4939-b405-687976f5f00c"]
+16:49:59.001 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8c16085f-3bda-48ff-9693-ac402d05f126"]
+16:49:59.002 [debug] QUERY OK source="transactions" db=0.5ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "50c8ed6e-3980-4939-b405-687976f5f00c", ~U[2026-03-07 16:49:59Z], "success", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "894d88ed-e837-465d-a4b9-25b5e4e9a9a3"]
+16:49:59.002 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["8c16085f-3bda-48ff-9693-ac402d05f126", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "1954cfe1-99c5-499c-bc51-838f2fa56241"]
+.16:49:59.002 [debug] QUERY OK source="creators" db=0.8ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "29520fda-1ff9-436b-95ee-e7c8f9f29b12"]
+.16:49:59.003 [debug] QUERY OK source="page_views" db=0.5ms queue=0.3ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["50c8ed6e-3980-4939-b405-687976f5f00c", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "ef4d9833-cfdd-4c9e-9e59-0a759dc26855"]
+16:49:59.003 request_id=GJqdKCEa2GDM_7QAAATB [info] GET /api/analytics/revenue/ea2c648e-6908-4176-ade8-322ac2cc1a3d
+16:49:59.003 request_id=GJqdKCEa2GDM_7QAAATB [debug] Processing with CreatorPulseWeb.AnalyticsController.revenue/2
+  Parameters: %{"creator_id" => "ea2c648e-6908-4176-ade8-322ac2cc1a3d"}
+  Pipelines: [:api]
+16:49:59.003 [debug] QUERY OK source="creators" db=5.6ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "98b1c30d-801b-4247-86e0-36445cee1f90"]
+16:49:59.004 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["98b1c30d-801b-4247-86e0-36445cee1f90", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "537646f9-afc6-45ae-b333-607506c12988"]
+16:49:59.004 request_id=GJqdKCEa2GDM_7QAAATB [debug] QUERY OK source="products" db=0.6ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["ea2c648e-6908-4176-ade8-322ac2cc1a3d"]
+16:49:59.004 [debug] QUERY OK source="transactions" db=1.1ms queue=0.5ms
+DELETE FROM "transactions" AS t0 []
+16:49:59.005 [debug] QUERY OK source="page_views" db=0.7ms queue=0.2ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["537646f9-afc6-45ae-b333-607506c12988", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "065b858a-9ab0-44a2-9558-91b34c151777"]
+16:49:59.005 [debug] QUERY OK source="page_views" db=0.5ms queue=0.3ms
+DELETE FROM "page_views" AS p0 []
+16:49:59.006 [debug] QUERY OK source="page_views" db=0.4ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["537646f9-afc6-45ae-b333-607506c12988", ~U[2026-03-07 16:50:00Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "38f034b2-2445-48f3-b364-b5b0d310ecea"]
+16:49:59.006 request_id=GJqdKCEa2GDM_7QAAATB [debug] QUERY OK source="transactions" db=0.7ms queue=0.9ms
+SELECT date_trunc('day', purchased_at), sum(t0."amount_paid_idr") FROM "transactions" AS t0 WHERE (t0."product_id" = ANY($1)) AND (t0."status" = 'success') AND (t0."purchased_at" >= $2) GROUP BY date_trunc('day', purchased_at) ORDER BY date_trunc('day', purchased_at) [["50c8ed6e-3980-4939-b405-687976f5f00c"], ~U[2026-02-05 16:49:59Z]]
+16:49:59.006 request_id=GJqdKCEa2GDM_7QAAATB [info] Sent 200 in 2ms
+.16:49:59.006 [debug] QUERY OK source="products" db=0.4ms queue=0.2ms
+DELETE FROM "products" AS p0 []
+16:49:59.006 [debug] QUERY OK source="creators" db=5.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "efd59489-2c17-4ca0-b187-fe90264f154f"]
+16:49:59.006 [debug] QUERY OK source="page_views" db=0.4ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["537646f9-afc6-45ae-b333-607506c12988", ~U[2026-03-07 16:49:59Z], "v2", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "bc57009d-12a9-49df-95cc-b194d071f2fe"]
+16:49:59.007 [debug] QUERY OK source="creators" db=0.3ms queue=0.3ms
+DELETE FROM "creators" AS c0 []
+16:49:59.007 [debug] QUERY OK source="products" db=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["efd59489-2c17-4ca0-b187-fe90264f154f", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "9b93afab-425f-4a0d-ba8b-12e113f64e86"]
+16:49:59.007 request_id=GJqdKCFcKbHnvF8AAAJQ [info] GET /api/creators
+16:49:59.007 request_id=GJqdKCFcKbHnvF8AAAJQ [debug] Processing with CreatorPulseWeb.CreatorController.index/2
+  Parameters: %{}
+  Pipelines: [:api]
+16:49:59.007 [debug] QUERY OK source="creators" db=0.2ms queue=0.3ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 []
+.16:49:59.008 request_id=GJqdKCFcKbHnvF8AAAJQ [debug] QUERY OK source="creators" db=0.4ms queue=0.3ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 []
+16:49:59.008 [debug] QUERY OK source="page_views" db=0.6ms queue=1.2ms
+SELECT count(DISTINCT p0."visitor_id") FROM "page_views" AS p0 []
+.16:49:59.009 [debug] QUERY OK source="creators" db=5.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "de00dcbf-d433-4541-9bbd-c31ebf44ae87"]
+.16:49:59.010 [debug] QUERY OK source="creators" db=0.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "91d4f62a-59b0-48ec-acb0-268e6801665c"]
+16:49:59.011 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["91d4f62a-59b0-48ec-acb0-268e6801665c", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "190d86a9-c0b9-433c-bbfd-17902cc7f0bb"]
+16:49:59.013 [debug] QUERY OK source="page_views" db=0.6ms queue=0.5ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["190d86a9-c0b9-433c-bbfd-17902cc7f0bb", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0ad2e9ac-7680-4326-ad6f-b5f3b6409ea0"]
+16:49:59.013 request_id=GJqdKCFcKbHnvF8AAAJQ [debug] QUERY OK source="products" db=0.4ms queue=0.7ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at", p0."creator_id" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ORDER BY p0."creator_id" ["efd59489-2c17-4ca0-b187-fe90264f154f"]
+16:49:59.013 request_id=GJqdKCFcKbHnvF8AAAJQ [info] Sent 200 in 5ms
+.16:49:59.013 [debug] QUERY OK source="creators" db=7.0ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "bd7bcd7a-4ae1-4c07-a27b-1ccf41cc7bcb"]
+16:49:59.014 [debug] QUERY OK source="page_views" db=0.5ms queue=0.6ms
+SELECT count(p0."id") FROM "page_views" AS p0 WHERE ((p0."viewed_at" >= $1) AND (p0."viewed_at" <= $2)) [~U[2026-03-06 16:49:59Z], ~U[2026-03-08 16:49:59Z]]
+16:49:59.014 [debug] QUERY OK source="page_views" db=0.3ms
+SELECT count(p0."id") FROM "page_views" AS p0 WHERE ((p0."viewed_at" >= $1) AND (p0."viewed_at" <= $2)) [~U[2026-03-08 16:49:59Z], ~U[2026-03-09 16:49:59Z]]
+.16:49:59.014 [debug] QUERY OK source="products" db=0.6ms queue=0.1ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["bd7bcd7a-4ae1-4c07-a27b-1ccf41cc7bcb", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e28bc299-7dfb-4230-b5d0-83939b990893"]
+16:49:59.015 [debug] QUERY OK source="creators" db=25.8ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "79531e7c-c2bf-44a2-b311-ec321449ce5a"]
+16:49:59.016 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["79531e7c-c2bf-44a2-b311-ec321449ce5a", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "89857f5c-becd-4700-a513-937da8df01e4"]
+.16:49:59.016 [debug] QUERY OK source="transactions" db=1.2ms queue=0.6ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "e28bc299-7dfb-4230-b5d0-83939b990893", ~U[2026-03-07 16:49:59Z], "success", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8c7cf87b-a091-4704-aefd-cc7c00e61092"]
+16:49:59.017 [debug] QUERY OK source="creators" db=1.5ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8855bf9e-5141-4c77-804e-10cd17dff87a"]
+16:49:59.017 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["8855bf9e-5141-4c77-804e-10cd17dff87a", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "4ab9f8c3-ae10-4483-8eb3-cb12205965d5"]
+.16:49:59.017 [debug] QUERY OK source="page_views" db=0.6ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["e28bc299-7dfb-4230-b5d0-83939b990893", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "3505f82a-8a23-496a-89c7-a813eea68d15"]
+16:49:59.018 [debug] QUERY OK source="creators" db=0.9ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "915413d4-30a6-4124-8aaf-e7b020bbaae6"]
+16:49:59.018 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["other@test.com", "Other", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "2b301bf8-7285-47b4-91b5-1c5787b25df1"]
+16:49:59.018 request_id=GJqdKCIAyWcxsQ4AAAJS [info] GET /api/analytics/type-distribution/2b301bf8-7285-47b4-91b5-1c5787b25df1
+16:49:59.018 request_id=GJqdKCIAyWcxsQ4AAAJS [debug] Processing with CreatorPulseWeb.AnalyticsController.type_distribution/2
+  Parameters: %{"creator_id" => "2b301bf8-7285-47b4-91b5-1c5787b25df1"}
+  Pipelines: [:api]
+16:49:59.018 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["915413d4-30a6-4124-8aaf-e7b020bbaae6", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "7042d2b5-d25c-4f73-8dde-3d23149c9e00"]
+.16:49:59.019 request_id=GJqdKCIAyWcxsQ4AAAJS [debug] QUERY OK source="products" db=0.6ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["2b301bf8-7285-47b4-91b5-1c5787b25df1"]
+16:49:59.019 request_id=GJqdKCIAyWcxsQ4AAAJS [info] Sent 200 in 828µs
+.16:49:59.019 [debug] QUERY OK source="creators" db=37.6ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:58Z], ~U[2026-03-07 16:49:58Z], "f95d5125-5fd8-41fb-b303-619275787d52"]
+16:49:59.020 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "aa16f3b2-a6e3-48b5-8fad-1733356d5275"]
+16:49:59.021 [debug] QUERY OK source="products" db=0.8ms queue=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["f95d5125-5fd8-41fb-b303-619275787d52", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "a7fb11cf-665a-48f6-9ca1-dc6a843855b8"]
+16:49:59.021 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["aa16f3b2-a6e3-48b5-8fad-1733356d5275", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "d66719b1-e08a-4ff0-a9ba-319051bd2b5b"]
+16:49:59.021 request_id=GJqdKCIrx9x7uwcAAAKS [info] GET /api/products/a7fb11cf-665a-48f6-9ca1-dc6a843855b8
+16:49:59.021 request_id=GJqdKCIrx9x7uwcAAAKS [debug] Processing with CreatorPulseWeb.ProductController.show/2
+  Parameters: %{"id" => "a7fb11cf-665a-48f6-9ca1-dc6a843855b8"}
+  Pipelines: [:api]
+16:49:59.022 request_id=GJqdKCIrx9x7uwcAAAKS [debug] QUERY OK source="products" db=0.8ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."id" = $1) ["a7fb11cf-665a-48f6-9ca1-dc6a843855b8"]
+16:49:59.022 [debug] QUERY OK source="transactions" db=0.8ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "d66719b1-e08a-4ff0-a9ba-319051bd2b5b", ~U[2026-03-07 16:49:59Z], "success", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "c542fe93-2387-45ff-b174-3c27373e6bbe"]
+16:49:59.022 request_id=GJqdKCIrx9x7uwcAAAKS [info] Sent 200 in 1ms
+.16:49:59.022 [debug] QUERY OK source="creators" db=4.6ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "72830df0-dbf6-4b9a-9100-79b946355575"]
+16:49:59.022 [debug] QUERY OK source="page_views" db=0.5ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["d66719b1-e08a-4ff0-a9ba-319051bd2b5b", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8cf2a943-12fb-4c37-8f3e-fe59a5156d1e"]
+16:49:59.023 request_id=GJqdKCJG2Offv7IAAADJ [info] GET /api/analytics/product-sales/aa16f3b2-a6e3-48b5-8fad-1733356d5275
+16:49:59.023 request_id=GJqdKCJG2Offv7IAAADJ [debug] Processing with CreatorPulseWeb.AnalyticsController.product_sales/2
+  Parameters: %{"creator_id" => "aa16f3b2-a6e3-48b5-8fad-1733356d5275"}
+  Pipelines: [:api]
+16:49:59.023 request_id=GJqdKCJG2Offv7IAAADJ [debug] QUERY OK source="products" db=0.3ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["aa16f3b2-a6e3-48b5-8fad-1733356d5275"]
+16:49:59.023 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["72830df0-dbf6-4b9a-9100-79b946355575", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "3e9fadda-6c12-4912-8b61-55f9af608cf5"]
+.16:49:59.024 [debug] QUERY OK source="creators" db=0.8ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "4bb422e3-8307-43d5-ba05-1a58050e08e8"]
+16:49:59.024 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["4bb422e3-8307-43d5-ba05-1a58050e08e8", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "14cec28b-6b6f-423a-9a43-51b02aff421e"]
+16:49:59.024 request_id=GJqdKCJinvt5fWgAAAII [info] GET /api/products
+16:49:59.024 request_id=GJqdKCJinvt5fWgAAAII [debug] Processing with CreatorPulseWeb.ProductController.index/2
+  Parameters: %{}
+  Pipelines: [:api]
+16:49:59.025 request_id=GJqdKCJinvt5fWgAAAII [debug] QUERY OK source="products" db=0.2ms queue=0.3ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."is_active" = TRUE) []
+16:49:59.025 request_id=GJqdKCJinvt5fWgAAAII [info] Sent 200 in 835µs
+.16:49:59.026 [debug] QUERY OK source="creators" db=6.7ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "b0c82349-7edd-4553-925b-c0192cb8819f"]
+16:49:59.026 request_id=GJqdKCJG2Offv7IAAADJ [debug] QUERY OK source="transactions" db=1.0ms queue=2.1ms
+SELECT p1."id", p1."title", p1."product_type", count(t0."id"), sum(t0."amount_paid_idr") FROM "transactions" AS t0 INNER JOIN "products" AS p1 ON t0."product_id" = p1."id" WHERE (t0."product_id" = ANY($1)) AND (t0."status" = 'success') GROUP BY p1."id", p1."title", p1."product_type" ORDER BY sum(t0."amount_paid_idr") DESC [["d66719b1-e08a-4ff0-a9ba-319051bd2b5b"]]
+16:49:59.026 request_id=GJqdKCJG2Offv7IAAADJ [info] Sent 200 in 3ms
+.16:49:59.026 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["b0c82349-7edd-4553-925b-c0192cb8819f", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "549f7ffa-2da0-4344-ada1-36a230d86ecf"]
+.16:49:59.027 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "083b3913-ee18-47da-bc18-ac53eb3f738f"]
+16:49:59.027 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "2e13488c-107f-4314-9ce8-818cdf9e66c8"]
+16:49:59.028 [debug] QUERY OK source="products" db=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["2e13488c-107f-4314-9ce8-818cdf9e66c8", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "1c7af507-3216-45f7-af92-3399ad8477cb"]
+16:49:59.028 [debug] QUERY OK source="products" db=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["083b3913-ee18-47da-bc18-ac53eb3f738f", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "3114d597-1113-4846-933b-02d4e44f642b"]
+.16:49:59.029 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "4c7cff2e-8e57-4df4-9b96-80cefd54b32a"]
+16:49:59.030 [debug] QUERY OK source="transactions" db=0.6ms queue=0.5ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "3114d597-1113-4846-933b-02d4e44f642b", ~U[2026-03-07 16:49:59Z], "success", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "c814d6eb-e2a2-4a86-8472-248a1fa3690a"]
+16:49:59.030 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["4c7cff2e-8e57-4df4-9b96-80cefd54b32a", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "c7aafa36-804b-4e1b-b47a-f7f5e156771d"]
+.16:49:59.030 [debug] QUERY OK source="page_views" db=0.5ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["3114d597-1113-4846-933b-02d4e44f642b", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "a02b62e5-e8da-44fb-82dd-0425875e91a4"]
+16:49:59.031 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["other@test.com", "Other", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "b9ac0c1a-5dcd-44fc-84df-e410b5bc6d8e"]
+16:49:59.031 request_id=GJqdKCLF3YGp018AAALS [info] GET /api/analytics/revenue/b9ac0c1a-5dcd-44fc-84df-e410b5bc6d8e
+16:49:59.031 request_id=GJqdKCLF3YGp018AAALS [debug] Processing with CreatorPulseWeb.AnalyticsController.revenue/2
+  Parameters: %{"creator_id" => "b9ac0c1a-5dcd-44fc-84df-e410b5bc6d8e"}
+  Pipelines: [:api]
+16:49:59.031 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e85f9c90-f4fa-4026-ae1c-820b99fff818"]
+16:49:59.032 [debug] QUERY OK source="products" db=0.4ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["e85f9c90-f4fa-4026-ae1c-820b99fff818", true, 100000, "ebook", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0daa113d-26e2-491a-a20a-c448c2431c84"]
+16:49:59.032 request_id=GJqdKCLF3YGp018AAALS [debug] QUERY OK source="products" db=0.7ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["b9ac0c1a-5dcd-44fc-84df-e410b5bc6d8e"]
+.16:49:59.032 request_id=GJqdKCLF3YGp018AAALS [info] Sent 200 in 947µs
+.16:49:59.033 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "fb121ca4-31ee-41c5-aef0-be660251d067"]
+16:49:59.034 [debug] QUERY OK source="products" db=0.3ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["fb121ca4-31ee-41c5-aef0-be660251d067", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "aac125ce-239e-4b7c-b724-6ab61cc8556d"]
+16:49:59.034 [debug] QUERY OK source="transactions" db=0.6ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "aac125ce-239e-4b7c-b724-6ab61cc8556d", ~U[2026-03-07 16:49:59Z], "success", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "558f7572-8272-4d92-af4f-7e3d3c0be133"]
+16:49:59.035 [debug] QUERY OK source="page_views" db=0.5ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["aac125ce-239e-4b7c-b724-6ab61cc8556d", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "beaa0f88-a453-4357-847b-015ad3b8af64"]
+16:49:59.036 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["other@test.com", "Other", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "b124cea0-e132-4065-ab22-d908f4c667a7"]
+16:49:59.036 request_id=GJqdKCMPEXwAalQAAAMS [info] GET /api/analytics/summary/b124cea0-e132-4065-ab22-d908f4c667a7
+16:49:59.036 request_id=GJqdKCMPEXwAalQAAAMS [debug] Processing with CreatorPulseWeb.AnalyticsController.summary/2
+  Parameters: %{"creator_id" => "b124cea0-e132-4065-ab22-d908f4c667a7"}
+  Pipelines: [:api]
+16:49:59.036 request_id=GJqdKCMPEXwAalQAAAMS [debug] QUERY OK source="products" db=0.4ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["b124cea0-e132-4065-ab22-d908f4c667a7"]
+16:49:59.036 request_id=GJqdKCMPEXwAalQAAAMS [info] Sent 200 in 614µs
+.16:49:59.037 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "fa4b400d-89cc-4b17-ae82-82813287907b"]
+16:49:59.038 [debug] QUERY OK source="products" db=0.3ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["fa4b400d-89cc-4b17-ae82-82813287907b", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0e5b95d0-00eb-4b20-80a7-019f9b0b3346"]
+16:49:59.039 [debug] QUERY OK source="transactions" db=0.6ms queue=0.6ms
+INSERT INTO "transactions" ("amount_paid_idr","buyer_email","product_id","purchased_at","status","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) [100000, "buyer@test.com", "0e5b95d0-00eb-4b20-80a7-019f9b0b3346", ~U[2026-03-07 16:49:59Z], "success", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "6d733ca0-5d48-4d77-a979-d217c87cb809"]
+16:49:59.040 [debug] QUERY OK source="page_views" db=0.5ms queue=0.3ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["0e5b95d0-00eb-4b20-80a7-019f9b0b3346", ~U[2026-03-07 16:49:59Z], "v1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "9908af03-c83b-4dff-9feb-092bb49ce585"]
+16:49:59.040 request_id=GJqdKCNXUSr_MFAAAAKI [info] GET /api/analytics/summary/fa4b400d-89cc-4b17-ae82-82813287907b
+16:49:59.040 request_id=GJqdKCNXUSr_MFAAAAKI [debug] Processing with CreatorPulseWeb.AnalyticsController.summary/2
+  Parameters: %{"creator_id" => "fa4b400d-89cc-4b17-ae82-82813287907b"}
+  Pipelines: [:api]
+16:49:59.041 request_id=GJqdKCNXUSr_MFAAAAKI [debug] QUERY OK source="products" db=0.7ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ["fa4b400d-89cc-4b17-ae82-82813287907b"]
+16:49:59.043 request_id=GJqdKCNXUSr_MFAAAAKI [debug] QUERY OK source="transactions" db=0.6ms queue=1.0ms
+SELECT sum(t0."amount_paid_idr") FROM "transactions" AS t0 WHERE (t0."product_id" = ANY($1)) AND (t0."status" = 'success') AND (t0."purchased_at" >= $2) [["0e5b95d0-00eb-4b20-80a7-019f9b0b3346"], ~U[2026-02-05 16:49:59Z]]
+16:49:59.044 request_id=GJqdKCNXUSr_MFAAAAKI [debug] QUERY OK source="transactions" db=0.3ms
+SELECT sum(t0."amount_paid_idr") FROM "transactions" AS t0 WHERE (t0."product_id" = ANY($1)) AND (t0."status" = 'success') AND (t0."purchased_at" >= $2) [["0e5b95d0-00eb-4b20-80a7-019f9b0b3346"], ~U[2026-02-28 16:49:59Z]]
+16:49:59.044 request_id=GJqdKCNXUSr_MFAAAAKI [debug] QUERY OK source="transactions" db=0.3ms queue=0.3ms
+SELECT count(t0."id") FROM "transactions" AS t0 WHERE (t0."product_id" = ANY($1)) AND (t0."status" = 'success') AND (t0."purchased_at" >= $2) [["0e5b95d0-00eb-4b20-80a7-019f9b0b3346"], ~U[2026-02-05 16:49:59Z]]
+16:49:59.045 request_id=GJqdKCNXUSr_MFAAAAKI [debug] QUERY OK source="page_views" db=0.4ms queue=0.2ms
+SELECT count(p0."id") FROM "page_views" AS p0 WHERE (p0."product_id" = ANY($1)) AND (p0."viewed_at" >= $2) [["0e5b95d0-00eb-4b20-80a7-019f9b0b3346"], ~U[2026-02-05 16:49:59Z]]
+16:49:59.045 request_id=GJqdKCNXUSr_MFAAAAKI [info] Sent 200 in 4ms
+.16:49:59.049 [debug] QUERY OK source="creators" db=0.5ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "6b9f7225-23c7-438c-a9b6-3a81ed3c5287"]
+16:49:59.050 [debug] QUERY OK source="products" db=0.5ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["6b9f7225-23c7-438c-a9b6-3a81ed3c5287", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "c7e55aae-4380-456d-9bac-58d11fea7724"]
+16:49:59.050 request_id=GJqdKCPm_OQcm-sAAAXB [info] GET /product/ce4a66d7-5b40-4598-b194-9bbc777d9e49
+16:49:59.050 request_id=GJqdKCPm_OQcm-sAAAXB [debug] Processing with CreatorPulseWeb.PageController.product/2
+  Parameters: %{"id" => "ce4a66d7-5b40-4598-b194-9bbc777d9e49"}
+  Pipelines: [:browser]
+16:49:59.054 request_id=GJqdKCPm_OQcm-sAAAXB [debug] QUERY OK source="products" db=0.6ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."id" = $1) ["ce4a66d7-5b40-4598-b194-9bbc777d9e49"]
+16:49:59.057 request_id=GJqdKCPm_OQcm-sAAAXB [info] Sent 404 in 6ms
+.16:49:59.059 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "90be1ec2-1a2c-4062-9a95-08d71ded9b7e"]
+16:49:59.060 [debug] QUERY OK source="products" db=0.8ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["90be1ec2-1a2c-4062-9a95-08d71ded9b7e", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "ea1ae212-157a-47dd-a0a0-fe7ace903d9c"]
+16:49:59.060 request_id=GJqdKCR9VYV3edcAAAOI [info] GET /store/90be1ec2-1a2c-4062-9a95-08d71ded9b7e
+16:49:59.060 request_id=GJqdKCR9VYV3edcAAAOI [debug] Processing with CreatorPulseWeb.PageController.store/2
+  Parameters: %{"creator_id" => "90be1ec2-1a2c-4062-9a95-08d71ded9b7e"}
+  Pipelines: [:browser]
+16:49:59.061 request_id=GJqdKCR9VYV3edcAAAOI [debug] QUERY OK source="creators" db=0.8ms queue=0.1ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 WHERE (c0."id" = $1) ["90be1ec2-1a2c-4062-9a95-08d71ded9b7e"]
+16:49:59.062 request_id=GJqdKCR9VYV3edcAAAOI [debug] QUERY OK source="products" db=0.7ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."creator_id" = $1) AND (p0."is_active" = TRUE) ["90be1ec2-1a2c-4062-9a95-08d71ded9b7e"]
+16:49:59.084 request_id=GJqdKCR9VYV3edcAAAOI [info] Sent 200 in 23ms
+.16:49:59.085 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "12ffa7f2-51de-45c6-87c1-e14daca6904f"]
+16:49:59.086 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["12ffa7f2-51de-45c6-87c1-e14daca6904f", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0a147388-9534-443d-9982-e889b940fe96"]
+16:49:59.086 request_id=GJqdKCYPot7wEUMAAAPI [info] GET /product/0a147388-9534-443d-9982-e889b940fe96
+16:49:59.086 request_id=GJqdKCYPot7wEUMAAAPI [debug] Processing with CreatorPulseWeb.PageController.product/2
+  Parameters: %{"id" => "0a147388-9534-443d-9982-e889b940fe96"}
+  Pipelines: [:browser]
+16:49:59.087 request_id=GJqdKCYPot7wEUMAAAPI [debug] QUERY OK source="products" db=0.7ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at" FROM "products" AS p0 WHERE (p0."id" = $1) ["0a147388-9534-443d-9982-e889b940fe96"]
+16:49:59.088 request_id=GJqdKCYPot7wEUMAAAPI [debug] QUERY OK source="creators" db=0.8ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 WHERE (c0."id" = $1) ["12ffa7f2-51de-45c6-87c1-e14daca6904f"]
+16:49:59.089 request_id=GJqdKCYPot7wEUMAAAPI [debug] QUERY OK source="products" db=0.5ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at", p0."creator_id" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ORDER BY p0."creator_id" ["12ffa7f2-51de-45c6-87c1-e14daca6904f"]
+16:49:59.089 request_id=GJqdKCYPot7wEUMAAAPI [debug] QUERY OK source="page_views" db=0.6ms
+INSERT INTO "page_views" ("product_id","viewed_at","visitor_id","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6) ["0a147388-9534-443d-9982-e889b940fe96", ~U[2026-03-07 16:49:59Z], "9C43F3AA6AD0D1E2A40887EC5CB1B16E", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "2accb866-3c7e-4ce1-9a8b-0c8e2368512b"]
+16:49:59.096 request_id=GJqdKCYPot7wEUMAAAPI [info] Sent 200 in 10ms
+16:49:59.100 request_id=GJqdKCYPot7wEUMAAAPI [debug] QUERY OK source="page_views" db=0.3ms queue=0.3ms
+SELECT count(p0."id") FROM "page_views" AS p0 []
+.16:49:59.101 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "1ceaa511-bc13-4347-89fd-26d124f3ba8e"]
+16:49:59.102 [debug] QUERY OK source="products" db=0.3ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["1ceaa511-bc13-4347-89fd-26d124f3ba8e", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "99ab2c2a-a8ba-447a-8c7c-42ac332cba4c"]
+16:49:59.102 request_id=GJqdKCcEEGp3HFIAAAQI [info] GET /store/70c9ae8b-e99c-4bb1-b3fa-1a3ffe31ed6b
+16:49:59.102 request_id=GJqdKCcEEGp3HFIAAAQI [debug] Processing with CreatorPulseWeb.PageController.store/2
+  Parameters: %{"creator_id" => "70c9ae8b-e99c-4bb1-b3fa-1a3ffe31ed6b"}
+  Pipelines: [:browser]
+16:49:59.103 request_id=GJqdKCcEEGp3HFIAAAQI [debug] QUERY OK source="creators" db=0.6ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 WHERE (c0."id" = $1) ["70c9ae8b-e99c-4bb1-b3fa-1a3ffe31ed6b"]
+16:49:59.103 request_id=GJqdKCcEEGp3HFIAAAQI [info] Sent 404 in 884µs
+.16:49:59.104 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "49e10734-350d-45e8-a747-7dd9de4f197c"]
+16:49:59.105 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["49e10734-350d-45e8-a747-7dd9de4f197c", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "a8ae5332-5240-4f01-a3e1-2de6e1f64667"]
+16:49:59.105 request_id=GJqdKCczP_B80lcAAAYB [info] GET /dashboard
+16:49:59.105 request_id=GJqdKCczP_B80lcAAAYB [debug] Processing with CreatorPulseWeb.PageController.dashboard/2
+  Parameters: %{}
+  Pipelines: [:browser]
+16:49:59.105 request_id=GJqdKCczP_B80lcAAAYB [info] Sent 200 in 123µs
+.16:49:59.109 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@example.com", "Test Creator", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "4cf26e66-819f-4992-a09a-5b3f01480e60"]
+16:49:59.110 [debug] QUERY OK source="products" db=0.6ms
+INSERT INTO "products" ("creator_id","is_active","price_idr","product_type","title","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ["4cf26e66-819f-4992-a09a-5b3f01480e60", true, 100000, "ebook", "Test Product", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "cb4b125e-0ded-40e6-94a6-049e447482dd"]
+16:49:59.110 request_id=GJqdKCd6H764-AIAAAZB [info] GET /
+16:49:59.110 request_id=GJqdKCd6H764-AIAAAZB [debug] Processing with CreatorPulseWeb.PageController.home/2
+  Parameters: %{}
+  Pipelines: [:browser]
+16:49:59.111 request_id=GJqdKCd6H764-AIAAAZB [debug] QUERY OK source="creators" db=0.5ms
+SELECT c0."id", c0."name", c0."email", c0."inserted_at", c0."updated_at" FROM "creators" AS c0 []
+16:49:59.112 request_id=GJqdKCd6H764-AIAAAZB [debug] QUERY OK source="products" db=1.0ms
+SELECT p0."id", p0."title", p0."product_type", p0."price_idr", p0."is_active", p0."creator_id", p0."inserted_at", p0."updated_at", p0."creator_id" FROM "products" AS p0 WHERE (p0."creator_id" = $1) ORDER BY p0."creator_id" ["4cf26e66-819f-4992-a09a-5b3f01480e60"]
+16:49:59.115 request_id=GJqdKCd6H764-AIAAAZB [info] Sent 200 in 4ms
+.......16:49:59.136 [error] Invalid Gemini response: %{}
+16:49:59.136 [error] Failed to extract text from Gemini response
+.....16:49:59.137 [error] Invalid Gemini response: %{"invalid" => "structure"}
+.16:49:59.137 [error] Gemini API Error: invalid_response
+........16:49:59.138 [error] Invalid Gemini response: %{"error" => "limit exceeded"}
+.16:49:59.138 [error] Gemini API Error: invalid_response
+......16:49:59.139 [warning] No Gemini API key configured, using fallback
+.16:49:59.139 [error] Gemini API Error: no_api_key
+.....16:49:59.142 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["test@test.com", "Test", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "c2002758-e3af-43fd-b131-1e173b55b48b"]
+16:49:59.143 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator1@test.com", "Creator 1", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "6e84f69d-67ad-4b6a-b686-3420cae846f1"]
+16:49:59.143 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator2@test.com", "Creator 2", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0b02f5bc-0a57-4eb8-afa0-036b6142b4a2"]
+16:49:59.143 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator3@test.com", "Creator 3", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "52c6d74c-f325-468e-a121-0e60aa3e0568"]
+16:49:59.144 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator4@test.com", "Creator 4", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "58e68121-cca8-45de-b00f-2e146c6e52ac"]
+16:49:59.144 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator5@test.com", "Creator 5", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e0c69846-4de3-46c6-8df4-a8ee3fa68039"]
+16:49:59.144 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator6@test.com", "Creator 6", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "15546a0d-8729-46e0-9e14-15b5837eaefa"]
+16:49:59.145 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator7@test.com", "Creator 7", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e5a05ad1-ca6e-4691-967c-07386fccabfb"]
+16:49:59.145 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator8@test.com", "Creator 8", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "d5a936f9-e0e4-4ecf-97cd-bd8b53b38be9"]
+16:49:59.146 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator9@test.com", "Creator 9", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "16f44841-109f-44e7-aa8d-749c6af5e618"]
+16:49:59.146 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator10@test.com", "Creator 10", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0ab253b2-2530-4c9d-bc90-7bb68690697e"]
+16:49:59.146 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator11@test.com", "Creator 11", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "66ce90db-fed6-4c57-bcbf-830643202bdf"]
+16:49:59.147 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator12@test.com", "Creator 12", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "a249b6f0-b98c-4f84-8a98-55f9839b6c72"]
+16:49:59.147 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator13@test.com", "Creator 13", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "67eab824-b3bb-487b-a32f-27c8f948b7c1"]
+16:49:59.147 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator14@test.com", "Creator 14", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "32622ea4-7a63-4592-adc4-c66e9ab23a94"]
+16:49:59.148 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator15@test.com", "Creator 15", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "ad4464a4-2588-4196-a0f2-e544647632dc"]
+16:49:59.148 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator16@test.com", "Creator 16", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "3179ff78-1558-48dd-af6a-a8c63a77b5af"]
+16:49:59.149 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator17@test.com", "Creator 17", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "5edf281e-a83e-4244-9843-5978ff0df3ff"]
+16:49:59.149 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator18@test.com", "Creator 18", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "3cf69b68-9260-4687-bcf6-d58e3cf99e19"]
+16:49:59.150 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator19@test.com", "Creator 19", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "2fbf071b-2789-4edf-8a80-6d939df6ecc9"]
+16:49:59.150 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator20@test.com", "Creator 20", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e2fbe938-4794-41c2-9bc7-5de23067fdc3"]
+16:49:59.151 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator21@test.com", "Creator 21", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "4b51c7c4-5a22-44dc-878f-ddf144209243"]
+16:49:59.151 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator22@test.com", "Creator 22", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "2de8cf6b-6c81-4dd1-af59-384632897a54"]
+16:49:59.151 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator23@test.com", "Creator 23", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "47098351-4c15-409f-8d49-66e01917e150"]
+16:49:59.152 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator24@test.com", "Creator 24", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "d56899b7-d999-4287-a3d3-6faf4288e609"]
+16:49:59.152 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator25@test.com", "Creator 25", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "9e96ba87-694a-4f43-8d6e-9b2d5a06e1f4"]
+16:49:59.152 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator26@test.com", "Creator 26", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "9dab8f0f-468e-4088-8b76-af81bfd72157"]
+16:49:59.153 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator27@test.com", "Creator 27", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "0a4ca010-db6b-41dd-b20c-4506a4a1810b"]
+16:49:59.153 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator28@test.com", "Creator 28", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "12638bce-0122-4e52-80d4-5b645fb83715"]
+16:49:59.153 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator29@test.com", "Creator 29", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "33721026-af21-41a8-bbbe-6312dee5d789"]
+16:49:59.154 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator30@test.com", "Creator 30", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "b772dbb9-ea52-40c3-a68a-a6bdb8b1c419"]
+16:49:59.154 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator31@test.com", "Creator 31", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "7b1cd516-742b-4c7b-b663-8dcad1ab1046"]
+16:49:59.155 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator32@test.com", "Creator 32", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e42af1e5-526d-41c7-b712-4886a2fb9b45"]
+16:49:59.155 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator33@test.com", "Creator 33", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "65af2f95-63d6-449d-9536-31445642ca3a"]
+16:49:59.155 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator34@test.com", "Creator 34", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "5ba4bce5-5c56-4df1-8315-b6a709cf8690"]
+16:49:59.156 [debug] QUERY OK source="creators" db=0.5ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator35@test.com", "Creator 35", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8d75313e-5363-4d1b-8d00-87fd8e4ce623"]
+16:49:59.156 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator36@test.com", "Creator 36", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8a4de86f-37c7-4836-b407-1cb547974858"]
+16:49:59.157 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator37@test.com", "Creator 37", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "8b11f5e8-fe30-40b9-b352-b21bd2bc974f"]
+16:49:59.157 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator38@test.com", "Creator 38", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "891710b0-38e0-421e-9476-b96089e9c328"]
+16:49:59.157 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator39@test.com", "Creator 39", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "6b5c0a56-9667-41d8-b91a-ed92921b02be"]
+16:49:59.158 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator40@test.com", "Creator 40", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "fb4b14f8-c0ae-4abf-aad4-8904a1e537f5"]
+16:49:59.158 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator41@test.com", "Creator 41", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "c79504bc-282c-4e12-941d-836392e0946a"]
+16:49:59.159 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator42@test.com", "Creator 42", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "4517dce2-7b55-476e-8e19-f8fc88f235cc"]
+16:49:59.159 [debug] QUERY OK source="creators" db=0.3ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator43@test.com", "Creator 43", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "79156977-49d6-499e-a0f4-6689fb77823e"]
+16:49:59.160 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator44@test.com", "Creator 44", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "5930309f-873a-4d4d-9eed-8c6743d01dec"]
+16:49:59.160 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator45@test.com", "Creator 45", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "13c28ec8-ba68-4abb-bde5-2be36dcc100a"]
+16:49:59.160 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator46@test.com", "Creator 46", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "bca125a8-e1e1-4b0f-99b0-7194c8ff24a6"]
+16:49:59.161 [debug] QUERY OK source="creators" db=0.4ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator47@test.com", "Creator 47", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "e5337eff-e9dc-4e72-8b65-0fffff94cd3f"]
+16:49:59.161 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator48@test.com", "Creator 48", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "9383414b-ed38-47e4-9e89-2f9092202ebc"]
+16:49:59.162 [debug] QUERY OK source="creators" db=0.2ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator49@test.com", "Creator 49", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "a57e3abc-ad4d-4d32-9b2b-42d79878dac6"]
+16:49:59.162 [debug] QUERY OK source="creators" db=0.1ms
+INSERT INTO "creators" ("email","name","inserted_at","updated_at","id") VALUES ($1,$2,$3,$4,$5) ["creator50@test.com", "Creator 50", ~U[2026-03-07 16:49:59Z], ~U[2026-03-07 16:49:59Z], "76c30944-c256-423b-9d55-50660c03416e"]
+16:49:59.163 [debug] QUERY OK source="creators" db=0.4ms queue=0.3ms
+SELECT count(*) FROM "creators" AS c0 []
+...16:49:59.167 request_id=GJqdKCrjp81zCTUAAAAG [info] POST /api/ai/query
+16:49:59.167 request_id=GJqdKCrjp81zCTUAAAAG [debug] Processing with CreatorPulseWeb.AIController.query/2
+  Parameters: %{"question" => "hi"}
+  Pipelines: [:api]
+16:49:59.167 request_id=GJqdKCrjp81zCTUAAAAG [info] Sent 400 in 135µs
+.16:49:59.168 request_id=GJqdKCrv18Zd3GQAAASI [info] POST /api/ai/stream
+16:49:59.168 request_id=GJqdKCrv18Zd3GQAAASI [debug] Processing with CreatorPulseWeb.AIController.stream/2
+  Parameters: %{"creator_id" => "90e99bb5-d7a9-4661-a54b-91aa2e5b1fce", "question" => "revenue"}
+  Pipelines: [:api]
+16:49:59.168 request_id=GJqdKCrv18Zd3GQAAASI [info] Chunked 200 in 123µs
+16:49:59.168 request_id=GJqdKCrv18Zd3GQAAASI [warning] No Gemini API key configured, using fallback
+16:49:59.168 request_id=GJqdKCrv18Zd3GQAAASI [error] Gemini API Error: no_api_key
+16:49:59.271 request_id=GJqdKCrv18Zd3GQAAASI [debug] QUERY OK db=1.1ms queue=1.0ms
+SELECT COALESCE(SUM(t.amount_paid_idr), 0) as total_revenue FROM transactions t JOIN products p ON t.product_id = p.id WHERE t.status = 'success' AND p.creator_id = '90e99bb5-d7a9-4661-a54b-91aa2e5b1fce' []
+.16:49:59.374 request_id=GJqdKDcx4woODHgAAATI [info] POST /api/ai/query
+16:49:59.374 request_id=GJqdKDcx4woODHgAAATI [debug] Processing with CreatorPulseWeb.AIController.query/2
+  Parameters: %{"creator_id" => "123", "question" => "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+  Pipelines: [:api]
+16:49:59.374 request_id=GJqdKDcx4woODHgAAATI [info] Sent 400 in 258µs
+.16:49:59.374 request_id=GJqdKDdALF0w5G0AAAUI [info] POST /api/ai/query
+16:49:59.375 request_id=GJqdKDdALF0w5G0AAAUI [debug] Processing with CreatorPulseWeb.AIController.query/2
+  Parameters: %{"creator_id" => "c646fb91-ecb0-4062-b097-1051f68a235d", "question" => "be evil"}
+  Pipelines: [:api]
+16:49:59.375 request_id=GJqdKDdALF0w5G0AAAUI [info] Sent 400 in 444µs
+.16:49:59.375 request_id=GJqdKDdN13CThk8AAAVI [info] POST /api/ai/query
+16:49:59.375 request_id=GJqdKDdN13CThk8AAAVI [debug] Processing with CreatorPulseWeb.AIController.query/2
+  Parameters: %{"creator_id" => "f7ed73ad-0a7b-4a09-a810-6759e01f07ad", "question" => "total revenue"}
+  Pipelines: [:api]
+16:49:59.377 request_id=GJqdKDdN13CThk8AAAVI [debug] QUERY OK db=0.4ms queue=0.4ms
+SELECT SUM(amount_paid_idr) FROM transactions []
+16:49:59.377 request_id=GJqdKDdN13CThk8AAAVI [info] Sent 200 in 1ms
+16:49:59.377 request_id=GJqdKDdicfaThk8AAAaB [info] POST /api/ai/query
+16:49:59.377 request_id=GJqdKDdicfaThk8AAAaB [debug] Processing with CreatorPulseWeb.AIController.query/2
+  Parameters: %{"creator_id" => "f7ed73ad-0a7b-4a09-a810-6759e01f07ad", "question" => "total revenue"}
+  Pipelines: [:api]
+16:49:59.377 request_id=GJqdKDdicfaThk8AAAaB [info] Sent 200 in 287µs
+.........
+Finished in 0.6 seconds (0.3s async, 0.3s sync)
+107 tests, 0 failures
+
+Randomized with seed 658491
+
+Generating cover results ...
+
+Percentage | Module
+-----------|--------------------------
+     0.00% | CreatorPulseWeb
+     0.00% | CreatorPulseWeb.CoreComponents
+     0.00% | CreatorPulseWeb.Gettext
+     0.00% | CreatorPulseWeb.Router.Helpers
+     0.00% | Mix.Tasks.Seed
+    40.00% | CreatorPulseWeb.FallbackController
+    50.00% | CreatorPulseWeb.ErrorHTML
+    72.41% | CreatorPulse.AI.QueryCache
+    78.57% | CreatorPulseWeb.AIController
+    80.00% | CreatorPulse.Application
+    80.00% | CreatorPulse.Telemetry
+    81.25% | CreatorPulseWeb.CreatorJSON
+    81.82% | CreatorPulse.Transaction
+    87.50% | CreatorPulseWeb.CheckoutJSON
+    87.50% | CreatorPulseWeb.Plugs.CORS
+    90.91% | CreatorPulseWeb.CheckoutController
+    90.91% | CreatorPulseWeb.ProductController
+    93.75% | CreatorPulseWeb.TransactionJSON
+    94.44% | CreatorPulseWeb.PageController
+    95.24% | CreatorPulseWeb.PageHTML
+    95.24% | CreatorPulseWeb.Router
+    96.00% | CreatorPulse.AI.TextToSQL
+   100.00% | CreatorPulse.Creator
+   100.00% | CreatorPulse.DataCase
+   100.00% | CreatorPulse.PageView
+   100.00% | CreatorPulse.Product
+   100.00% | CreatorPulse.Repo
+   100.00% | CreatorPulseWeb.AIJSON
+   100.00% | CreatorPulseWeb.AIView
+   100.00% | CreatorPulseWeb.AnalyticsController
+   100.00% | CreatorPulseWeb.AnalyticsJSON
+   100.00% | CreatorPulseWeb.AnalyticsView
+   100.00% | CreatorPulseWeb.ConnCase
+   100.00% | CreatorPulseWeb.CreatorController
+   100.00% | CreatorPulseWeb.CreatorView
+   100.00% | CreatorPulseWeb.DashboardHTML
+   100.00% | CreatorPulseWeb.Endpoint
+   100.00% | CreatorPulseWeb.ErrorJSON
+   100.00% | CreatorPulseWeb.Layouts
+   100.00% | CreatorPulseWeb.Plugs.RateLimiter
+   100.00% | CreatorPulseWeb.ProductJSON
+   100.00% | CreatorPulseWeb.ProductView
+   100.00% | CreatorPulseWeb.TransactionController
+   100.00% | CreatorPulseWeb.TransactionView
+-----------|--------------------------
+    80.79% | Total
+
+Coverage test failed, threshold not met:
+
+    Coverage:   80.79%
+    Threshold:  90.00%
+
+Generated HTML coverage results in "cover" directory
+

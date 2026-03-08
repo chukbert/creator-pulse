@@ -1,0 +1,41 @@
+# App
+/_build
+/deps
+/node_modules
+
+# The config/prod.secret.exs file should not be committed
+config/prod.secret.exs
+
+# Database
+priv/**/*.sqlite3
+priv/**/*.db
+priv/**/*.dump
+
+# Generated assets
+assets/**/*.css
+assets/**/*.js
+
+# Backup files
+*.backup
+*.swp
+*~
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+
+# Build output
+dashboard/dist/
+nuxt/.output/

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= @product.title %> - <%= @product.product_type %>">
+  <title><%= @product.title %></title>
+</head>
+<body>
+  <header>
+    <h1><%= @product.title %></h1>
+    <a href="/store/<%= @creator.id %>">Back to Store</a>
+  </header>
+
+  <main>
+    <section class="product-detail">
+      <div class="product-info">
+        <p class="product-type"><%= @product.product_type %></p>
+        <p class="price">Rp <%= format_number(@product.price_idr) %></p>
+        <p class="creator">by <%= @creator.name %></p>
+      </div>
+
+      <div class="checkout">
+        <button class="btn-primary">Buy Now</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

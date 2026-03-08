@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics - Creator Dashboard</title>
+</head>
+<body>
+  <div id="app">
+    <nav class="sidebar">
+      <h2>CreatorPulse</h2>
+      <ul>
+        <li><a href="/dashboard">Overview</a></li>
+        <li><a href="/dashboard/analytics">Analytics</a></li>
+      </ul>
+    </nav>
+
+    <main class="content">
+      <header>
+        <h1>Analytics</h1>
+      </header>
+
+      <section class="charts">
+        <div class="chart-container">
+          <h3>Revenue (Last 30 Days)</h3>
+          <canvas id="revenue-chart"></canvas>
+        </div>
+
+        <div class="chart-container">
+          <h3>Sales by Product</h3>
+          <canvas id="sales-chart"></canvas>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    window.revenueData = <%= Jason.encode!(@revenue_data) %>;
+    window.salesData = <%= Jason.encode!(@sales_data) %>;
+  </script>
+</body>
+</html>

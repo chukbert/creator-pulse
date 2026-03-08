@@ -1,0 +1,2 @@
+Command 'mix' not found, but can be installed with:
+sudo apt install elixir

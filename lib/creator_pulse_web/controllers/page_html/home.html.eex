@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CreatorPulse - AI-powered storefront for digital product creators">
+  <title>CreatorPulse - Digital Product Store</title>
+</head>
+<body>
+  <header>
+    <h1>CreatorPulse</h1>
+    <p>AI-Powered Digital Product Store</p>
+  </header>
+
+  <main>
+    <section class="creators">
+      <h2>Featured Creators</h2>
+      <ul>
+        <%= for creator <- @creators do %>
+          <li>
+            <a href={"https://example.com/store/#{creator.id}"}><%= creator.name %></a>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 CreatorPulse</p>
+  </footer>
+</body>
+</html>

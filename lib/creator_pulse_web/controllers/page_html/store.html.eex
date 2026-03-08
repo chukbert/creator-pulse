@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="<%= @creator.name %>'s digital products store">
+  <title><%= @creator.name %> - Store</title>
+</head>
+<body>
+  <header>
+    <h1><%= @creator.name %>'s Store</h1>
+    <a href="/">Back to Home</a>
+  </header>
+
+  <main>
+    <section class="products">
+      <h2>Digital Products</h2>
+      <div class="product-grid">
+        <%= for product <- @products do %>
+          <article class="product-card">
+            <h3><%= product.title %></h3>
+            <p class="product-type"><%= product.product_type %></p>
+            <p class="price">Rp <%= format_number(product.price_idr) %></p>
+            <a href="/product/<%= product.id %>" class="btn">View Details</a>
+          </article>
+        <% end %>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

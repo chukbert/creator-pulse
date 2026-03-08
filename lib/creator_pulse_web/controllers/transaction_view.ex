@@ -1,0 +1,2 @@
+defmodule CreatorPulseWeb.TransactionView do
+end

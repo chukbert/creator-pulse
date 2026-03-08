@@ -1,0 +1,66 @@
+time="2026-03-07T23:49:20+07:00" level=warning msg="Found orphan containers ([creator-pulse-app-run-d8de7a267bdd]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container creator-pulse-db-1 Running 
+ Container creator-pulse-db-1 Waiting 
+ Container creator-pulse-db-1 Healthy 
+ Container creator-pulse-app-run-116a6d29681d Creating 
+ Container creator-pulse-app-run-116a6d29681d Created 
+    warning: unused alias CreatorJSON
+    │
+  2 │   alias CreatorPulseWeb.CreatorJSON
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/product_json.ex:2:3
+
+    warning: unused alias Product
+    │
+  4 │   alias CreatorPulse.{Repo, Transaction, Product}
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/transaction_controller.ex:4:3
+
+    warning: unused import Ecto.Query
+    │
+  5 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/transaction_controller.ex:5:3
+
+    warning: unused import Ecto.Query
+    │
+  5 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/creator_controller.ex:5:3
+
+    warning: unused import Ecto.Query
+    │
+  8 │     import Ecto.Query
+    │     ~
+    │
+    └─ lib/mix/tasks/seed.ex:8:5
+
+    warning: unused import Ecto.Query
+    │
+  5 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/product_controller.ex:5:3
+
+    warning: unused import Ecto.Query
+    │
+  4 │   import Ecto.Query
+    │   ~
+    │
+    └─ lib/creator_pulse_web/controllers/page_controller.ex:4:3
+
+Cover compiling modules ...
+    error: module CreatorPulse.DataCase is not loaded and could not be found
+    │
+  7 │ import CreatorPulse.DataCase
+    │ ^
+    │
+    └─ test/test_helper.exs:7:1
+
+** (CompileError) test/test_helper.exs: cannot compile file (errors have been logged)
+
+
